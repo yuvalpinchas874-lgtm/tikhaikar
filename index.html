@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="תיק העיקר - אתר למידה אינטראקטיבי בסגנון חקירה בלשית ללימוד מציאת הרעיון המרכזי בפסקה, עם תרגול ושאלון מסכם. פותח עבור מרכז הלמידה פוקוס.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1A120C">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="תיק העיקר">
+    <meta property="og:title" content="תיק העיקר | מציאת הרעיון המרכזי בפסקה">
+    <meta property="og:description"
+        content="אתר למידה אינטראקטיבי בסגנון חקירה בלשית: לומדים לזהות נושא, מסר, פרטים תומכים וכותרת מתאימה לפסקה.">
+    <meta name="keywords"
+        content="תיק העיקר, הבנת הנקרא, רעיון מרכזי, כותרת טובה, פרטים תומכים, מרכז פוקוס, קורס תכנות 3, HIT">
+    <meta name="author" content="HIT - הפקולטה לטכנולוגיות למידה">
+
+    <title>תיק העיקר | מציאת הרעיון המרכזי בפסקה</title>
+
+    <!-- Favicon (reuses the site logo) -->
+    <link rel="icon" type="image/svg+xml" href="images/detective-logo.svg">
+
+    <!-- Google Fonts: Rubik (headings and body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 RTL (Course Template) -->
+    <link rel="stylesheet" href="styles/bootstrap.rtl.min.css">
+
+    <!-- Project styles (dark detective-desk theme) -->
+    <link rel="stylesheet" href="styles/myStyles.css">
+</head>
+
+<body>
+
+    <!-- Skip link: lets keyboard users bypass the navigation (WCAG 2.4.1) -->
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+
+    <!-- Header & main navigation -->
+    <header class="comic-header">
+        <div class="container py-2 d-flex flex-wrap justify-content-between align-items-center">
+            <div class="brand-wrapper">
+                <img src="images/detective-logo.svg" alt="לוגו תיק העיקר - תג בלש וזכוכית מגדלת" class="header-logo">
+                <a href="#hero" class="brand-text">תיק העיקר</a>
+                <span class="comic-tag d-none d-sm-inline">מרכז פוקוס</span>
+            </div>
+
+            <nav aria-label="ניווט ראשי">
+                <ul class="comic-nav-list">
+                    <li><a href="#hero" class="comic-nav-link">פתיחה</a></li>
+                    <li><a href="#mission-01" class="comic-nav-link">כללי החקירה</a></li>
+                    <li><a href="#mission-02" class="comic-nav-link">ציוד הבלש</a></li>
+                    <li><a href="#investigation-map" class="comic-nav-link">לוח החקירה</a></li>
+                    <li><a href="#mission-03" class="comic-nav-link">תיק ראיות</a></li>
+                    <li><a href="#mission-04" class="comic-nav-link">תרגיל שטח</a></li>
+                    <li><a href="#mission-05" class="comic-nav-link">החקירה המסכמת</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main-content" class="container py-4" tabindex="-1">
+
+        <!-- Standalone-mode banner (shown only when running outside the LMS) -->
+        <div id="lms-offline-banner" class="alert alert-warning d-flex align-items-center gap-2 mb-4 d-none"
+            role="alert">
+            <span class="fs-4" aria-hidden="true">⚠️</span>
+            <div>
+                <strong>מצב תרגול עצמאי (מחוץ למערכת הלמידה):</strong> התשובה נשמרת לביקור הנוכחי בלבד ואינה נשלחת למערכת הלמידה.
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Area 1: Hero / introduction
+             =================================================================== -->
+        <section id="hero" class="comic-panel text-center" aria-labelledby="hero-title">
+            <span class="comic-section-badge">תיק פתיחה // מסווג</span>
+            <br>
+            <h1 id="hero-title" class="comic-title my-2" tabindex="-1">תיק העיקר</h1>
+            <p class="lead fw-bold mt-2 text-yellow">
+                "כל פסקה מסתירה מסר — הגיע הזמן לחשוף אותו."
+            </p>
+
+            <div class="detective-speech-wrapper">
+                <div class="detective-bubble">
+                    <p class="mb-2">
+                        <strong id="hero-greeting" class="text-yellow">היי, טוב שהגעת!</strong>
+                        בכל יום מגיעות אלינו פסקאות מלאות בפרטים, אבל לא תמיד ברור מה הן באמת מנסות להגיד.
+                    </p>
+                    <p class="mb-0">
+                        המשימה שלך היא לאסוף רמזים, להפריד בין העיקר לפרטים ולגלות את המסר המרכזי שמסתתר בכל פסקה.
+                        <strong>אפשר לצאת לדרך?</strong>
+                    </p>
+                </div>
+                <div class="detective-avatar-row d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
+                    <!-- Illustrated detective (CSS background); the speech bubble above is his intro -->
+                    <div class="detective-avatar-badge" role="img" aria-label="הבלש הראשי של מפקדת פוקוס"></div>
+                    <button type="button" id="btn-manage-name" class="btn btn-sm btn-outline-warning comic-name-btn d-none">
+                        הוספת שם
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="#mission-01" class="btn-comic btn-comic-action">
+                    להתחלת החקירה 🔍
+                </a>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             Area 2: Stage 1 - what makes a good title (instructional content)
+             =================================================================== -->
+        <section id="mission-01" class="comic-panel" aria-labelledby="mission-01-title">
+            <div class="comic-panel-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="comic-section-badge">כללי החקירה</span>
+                    <h2 id="mission-01-title" class="h3 fw-bold mb-0">איך נראית כותרת טובה?</h2>
+                </div>
+            </div>
+
+            <div class="case-text-dossier">
+                <p class="mb-2">
+                    כשאנחנו קוראים פסקה, אנחנו נחשפים למידע רב: רעיונות, דוגמאות ופרטים שונים.
+                </p>
+                <p class="mb-0 fw-bold text-yellow">
+                    כותרת טובה היא כותרת קצרה וברורה שמייצגת את הרעיון המרכזי של הפסקה כולה. היא לא מתמקדת בפרט אחד
+                    בלבד, וגם לא כללית מדי.
+                </p>
+            </div>
+
+            <h3 class="h5 fw-bold mb-3 mt-4 text-turquoise">שלושת הכללים לכותרת מנצחת:</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="case-card">
+                        <div class="case-card-header">
+                            <span class="case-card-title">כלל 1</span>
+                            <span aria-hidden="true">🎯</span>
+                        </div>
+                        <p class="mb-0 text-secondary">
+                            מתייחסת לכל הפסקה ולא רק למשפט אחד.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="case-card">
+                        <div class="case-card-header">
+                            <span class="case-card-title">כלל 2</span>
+                            <span aria-hidden="true">💡</span>
+                        </div>
+                        <p class="mb-0 text-secondary">
+                            מבטאת את המסר החשוב ביותר שהכותב רוצה להעביר.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="case-card">
+                        <div class="case-card-header">
+                            <span class="case-card-title">כלל 3</span>
+                            <span aria-hidden="true">⚡</span>
+                        </div>
+                        <p class="mb-0 text-secondary">
+                            קצרה, ברורה וממוקדת, ללא מילים מיותרות.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             Area 3: Stage 2 - the detective's toolbox (interactive: tools are pulled out as cards)
+             =================================================================== -->
+        <section id="mission-02" class="comic-panel" aria-labelledby="mission-02-title">
+            <div class="comic-panel-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="comic-section-badge">ציוד הבלש</span>
+                    <h2 id="mission-02-title" class="h3 fw-bold mb-0">ארבעה כלים לחשיפת הרעיון המרכזי</h2>
+                </div>
+            </div>
+
+            <p class="lead mb-4 text-secondary">
+                זה ארגז הכלים של הבלש, ובכל כלי מסתתר מסר. לחצו על כלי כדי לשלוף אותו מהארגז ולגלות את המסר שלו.
+                הכלים שתשלפו יסתדרו מתחת לארגז לפי סדר החקירה הנכון, בכל סדר שתבחרו לשלוף אותם.
+                לחיצה נוספת על כלי מחזירה אותו לארגז.
+            </p>
+
+            <!-- Physical toolbox drawn with CSS. Each tool is a disclosure button (aria-expanded) that controls its card. -->
+            <div class="toolbox" id="toolbox">
+                <div class="toolbox-handle" aria-hidden="true"></div>
+                <div class="toolbox-body">
+                    <span class="toolbox-plate" aria-hidden="true">ארגז הכלים של הבלש</span>
+                    <ul class="toolbox-tray">
+                        <li class="toolbox-slot">
+                            <button type="button" class="toolbox-tool" aria-expanded="false"
+                                aria-controls="tool-1-card" data-tool-button>
+                                <span class="toolbox-tool-icon" aria-hidden="true">🔎</span>
+                                <span class="toolbox-tool-name">כלי 1: איתור הנושא</span>
+                                <span class="toolbox-tool-hint" data-tool-hint>לחצו לשליפה</span>
+                            </button>
+                        </li>
+                        <li class="toolbox-slot">
+                            <button type="button" class="toolbox-tool" aria-expanded="false"
+                                aria-controls="tool-2-card" data-tool-button>
+                                <span class="toolbox-tool-icon" aria-hidden="true">🔦</span>
+                                <span class="toolbox-tool-name">כלי 2: חשיפת המסר</span>
+                                <span class="toolbox-tool-hint" data-tool-hint>לחצו לשליפה</span>
+                            </button>
+                        </li>
+                        <li class="toolbox-slot">
+                            <button type="button" class="toolbox-tool" aria-expanded="false"
+                                aria-controls="tool-3-card" data-tool-button>
+                                <span class="toolbox-tool-icon" aria-hidden="true">✂️</span>
+                                <span class="toolbox-tool-name">כלי 3: הפרדת עיקר מרמזים</span>
+                                <span class="toolbox-tool-hint" data-tool-hint>לחצו לשליפה</span>
+                            </button>
+                        </li>
+                        <li class="toolbox-slot">
+                            <button type="button" class="toolbox-tool" aria-expanded="false"
+                                aria-controls="tool-4-card" data-tool-button>
+                                <span class="toolbox-tool-icon" aria-hidden="true">🗝️</span>
+                                <span class="toolbox-tool-name">כלי 4: פענוח התיק</span>
+                                <span class="toolbox-tool-hint" data-tool-hint>לחצו לשליפה</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <p id="toolbox-counter" class="toolbox-counter">נשלפו 0 מתוך 4 כלים</p>
+            <p id="toolbox-status" class="visually-hidden" role="status" aria-live="polite"></p>
+            <p id="toolbox-empty" class="toolbox-empty">הכלים שתשלפו יופיעו כאן, אחד מתחת לשני, לפי סדר החקירה.</p>
+
+            <!-- Cards stay in the fixed investigation order (1-4); they are only shown or hidden -->
+            <ol class="toolbox-cards" aria-label="הכלים שנשלפו">
+                <li class="toolbox-card" id="tool-1-card" hidden>
+                    <article class="toolbox-card-inner">
+                        <header class="toolbox-card-header">
+                            <span class="toolbox-card-number" aria-hidden="true">1</span>
+                            <h3 class="toolbox-card-title">כלי 1: איתור הנושא</h3>
+                            <span class="toolbox-card-icon" aria-hidden="true">🔎</span>
+                        </header>
+                        <p class="toolbox-card-question">על מה הפסקה מדברת?</p>
+                        <p class="toolbox-card-message"><strong>המסר שנחשף:</strong> שואלים על מה הפסקה מדברת ומחפשים את המילים או הנושא שחוזר לאורך כל הטקסט.</p>
+                    </article>
+                </li>
+                <li class="toolbox-card" id="tool-2-card" hidden>
+                    <article class="toolbox-card-inner">
+                        <header class="toolbox-card-header">
+                            <span class="toolbox-card-number" aria-hidden="true">2</span>
+                            <h3 class="toolbox-card-title">כלי 2: חשיפת המסר</h3>
+                            <span class="toolbox-card-icon" aria-hidden="true">🔦</span>
+                        </header>
+                        <p class="toolbox-card-question">מה הדבר החשוב?</p>
+                        <p class="toolbox-card-message"><strong>המסר שנחשף:</strong> שואלים מה הדבר החשוב והעיקרי שהכותב רוצה להגיד לנו על הנושא שזיהינו.</p>
+                    </article>
+                </li>
+                <li class="toolbox-card" id="tool-3-card" hidden>
+                    <article class="toolbox-card-inner">
+                        <header class="toolbox-card-header">
+                            <span class="toolbox-card-number" aria-hidden="true">3</span>
+                            <h3 class="toolbox-card-title">כלי 3: הפרדת עיקר מרמזים</h3>
+                            <span class="toolbox-card-icon" aria-hidden="true">✂️</span>
+                        </header>
+                        <p class="toolbox-card-question">סינון פרטים תומכים</p>
+                        <p class="toolbox-card-message"><strong>המסר שנחשף:</strong> מזהים אילו משפטים מציגים רק דוגמאות, תיאורים או הסברים שתומכים במסר המרכזי.</p>
+                    </article>
+                </li>
+                <li class="toolbox-card" id="tool-4-card" hidden>
+                    <article class="toolbox-card-inner">
+                        <header class="toolbox-card-header">
+                            <span class="toolbox-card-number" aria-hidden="true">4</span>
+                            <h3 class="toolbox-card-title">כלי 4: פענוח התיק</h3>
+                            <span class="toolbox-card-icon" aria-hidden="true">🗝️</span>
+                        </header>
+                        <p class="toolbox-card-question">ניסוח הרעיון המרכזי</p>
+                        <p class="toolbox-card-message"><strong>המסר שנחשף:</strong> מנסחים את הרעיון המרכזי במשפט אחד קולע ובודקים שהוא אכן מסכם את הפסקה כולה.</p>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ===================================================================
+             Area 4: Stage 3 - investigation board (interactive: polaroids connected by a red string)
+             =================================================================== -->
+        <section id="investigation-map" class="comic-panel text-center" aria-labelledby="map-title">
+            <span class="comic-section-badge">לוח החקירה</span>
+            <h2 id="map-title" class="h3 fw-bold mb-3">ששת הצעדים: מפסקה לרעיון מרכזי</h2>
+            <p class="text-secondary mb-4">
+                זהו לוח החקירה שלנו. רק התמונה הראשונה חשופה: לחצו עליה כדי למתוח חוט אדום אל התמונה הבאה,
+                ואז הפכו את התמונה הבאה כדי לחשוף את הצעד שבה. כך ממשיכים עד הצעד האחרון, ובסוף בודקים את המשפט שניסחתם.
+            </p>
+
+            <!-- Cork board with polaroid photos. javascript.js draws the red strings in the SVG layer. -->
+            <div id="investigation-board" class="investigation-board">
+                <div class="board-label">
+                    <span>תיק מס' 001</span>
+                    <span>נושא: פענוח הרעיון המרכזי</span>
+                    <span id="board-case-status">סטטוס: בחקירה</span>
+                </div>
+
+                <ol class="board-grid">
+                <li class="polaroid" data-step="1" data-state="exposed">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front">
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">1</span>
+                                <span class="polaroid-photo-emoji">📖</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-1-title">קוראים את הפסקה בעיון</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> קראו פעמיים: בפעם הראשונה להבנה כללית, ובפעם השנייה עם עיפרון ביד, וסמנו מילים שחוזרות.</p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">1</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 1</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                <li class="polaroid" data-step="2" data-state="locked" data-revisit>
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <span class="polaroid-flag" aria-hidden="true" hidden>↺ לבדוק שוב</span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front" inert>
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">2</span>
+                                <span class="polaroid-photo-emoji">🏷️</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-2-title">מזהים את הנושא החוזר</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> בפסקה "נופים" המילים "פינות" ו"הפסקות" חוזרות שוב ושוב, ולכן הנושא הוא פינות פעילות בהפסקות.</p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">2</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 2</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                <li class="polaroid" data-step="3" data-state="locked" data-revisit>
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <span class="polaroid-flag" aria-hidden="true" hidden>↺ לבדוק שוב</span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front" inert>
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">3</span>
+                                <span class="polaroid-photo-emoji">❓</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-3-title">שואלים: מה אומרים על הנושא?</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> הכותב אומר שהפינות מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן. זה המסר.</p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">3</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 3</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                <li class="polaroid" data-step="4" data-state="locked" data-revisit>
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <span class="polaroid-flag" aria-hidden="true" hidden>↺ לבדוק שוב</span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front" inert>
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">4</span>
+                                <span class="polaroid-photo-emoji">📌</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-4-title">מזהים פרטים תומכים ודוגמאות</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> כדורסל, ישיבה בצל ומשחקי קופסה הם דוגמאות. הן תומכות במסר, אבל הן אינן המסר עצמו.</p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">4</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 4</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                <li class="polaroid" data-step="5" data-state="locked">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front" inert>
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">5</span>
+                                <span class="polaroid-photo-emoji">✍️</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-5-title">מנסחים את הרעיון המרכזי במשפט אחד</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> מחברים נושא ומסר למשפט אחד: פינות הפעילות מאפשרות לתלמידים ליהנות מהפסקות מגוונות ולהתרענן.</p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">5</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 5</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                <li class="polaroid" data-step="6" data-state="locked">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-frame">
+                        <!-- Developed side: the step content (inert until the photo is flipped) -->
+                        <div class="polaroid-face polaroid-front" inert>
+                            <div class="polaroid-photo" aria-hidden="true">
+                                <span class="polaroid-photo-number">6</span>
+                                <span class="polaroid-photo-emoji">🤔</span>
+                            </div>
+                            <div class="polaroid-caption">
+                                <h3 class="polaroid-title" id="board-step-6-title">בדיקת בקרה: האם המשפט מסכם את הפסקה כולה?</h3>
+                                <p class="polaroid-note"><strong>הערת בלש:</strong> בדקו שהמשפט מכסה את כל הפסקה ולא רק דוגמה אחת מתוכה.</p>
+                                <div class="polaroid-decision" role="group" aria-labelledby="board-step-6-title">
+                                    <button type="button" class="polaroid-decision-button polaroid-decision-button--yes"
+                                        id="board-decision-yes" aria-pressed="false">כן ✔️</button>
+                                    <button type="button" class="polaroid-decision-button polaroid-decision-button--no"
+                                        id="board-decision-no" aria-pressed="false">לא ✖️</button>
+                                </div>
+                                <p id="board-verdict" class="polaroid-verdict" role="status" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <!-- Undeveloped side -->
+                        <div class="polaroid-face polaroid-back" aria-hidden="true">
+                            <div class="polaroid-photo polaroid-photo--blank">
+                                <span class="polaroid-photo-number">6</span>
+                                <span class="polaroid-photo-emoji">?</span>
+                            </div>
+                            <div class="polaroid-caption polaroid-caption--blank">צעד 6</div>
+                        </div>
+                    </div>
+                    <span class="polaroid-cue" aria-hidden="true" hidden></span>
+                    <button type="button" class="polaroid-action" data-polaroid-action></button>
+                </li>
+                </ol>
+
+                <svg id="board-strings" class="board-strings" aria-hidden="true" focusable="false"></svg>
+            </div>
+
+            <p id="board-status" class="board-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- ===================================================================
+             Area 5: Stage 4 - evidence file (carousel gallery with a guided worked example)
+             =================================================================== -->
+        <section id="mission-03" class="comic-panel" aria-labelledby="mission-03-title">
+            <div class="comic-panel-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="comic-section-badge">תיק ראיות לדוגמה</span>
+                    <h2 id="mission-03-title" class="h3 fw-bold mb-0">בית הספר "נופים": מפענחים פסקה צעד אחר צעד</h2>
+                </div>
+            </div>
+
+            <p class="text-secondary mb-4">
+                לפניכם תיק ראיות של ארבעה דפים, ובכל דף אותה פסקה. דפדפו בין הדפים וגלו אילו חלקים בפסקה
+                (מודגשים בצהוב, בקו תחתון ובכתב מודגש) הובילו לכל ממצא. אפשר להחליק באצבע או להשתמש בחצים במקלדת.
+            </p>
+
+            <!-- Bootstrap carousel used as a page gallery. No autoplay (WCAG 2.2.2). -->
+            <div id="evidence-carousel" class="carousel slide evidence-carousel" data-bs-interval="false"
+                data-bs-touch="true" data-bs-ride="false" role="region" aria-roledescription="קרוסלה"
+                aria-label="תיק ראיות: ארבעה דפים">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" role="group" aria-roledescription="דף"
+                        aria-label="דף 1 מתוך 4: הנושא: על מה הפסקה מדברת?">
+                        <article class="evidence-page paper-sheet">
+                            <span class="paper-clip" aria-hidden="true">📎</span>
+                            <header class="evidence-page-header">
+                                <span class="evidence-page-number">ראיה 1 מתוך 4</span>
+                                <h3 class="evidence-page-title">הנושא: על מה הפסקה מדברת?</h3>
+                            </header>
+                            <p class="evidence-paragraph">בבית הספר 'נופים' יצרו התלמידים כמה <mark class="evidence-mark">פינות פעילות</mark> בחצר כדי להפוך את <mark class="evidence-mark">ההפסקות</mark> לנעימות יותר. חלק מהתלמידים משחקים כדורסל, אחרים משוחחים בפינת ישיבה מוצלת, ויש תלמידים שמעדיפים לשחק במשחקי קופסה. הפינות השונות מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן לפני השיעור הבא.</p>
+                            <p class="evidence-clue"><strong>רמז הבלש:</strong> המילים המודגשות חוזרות לאורך הפסקה. הן מראות על מה היא מדברת.</p>
+                            <p class="evidence-finding"><strong>הממצא:</strong> הנושא הוא פינות פעילות בהפסקות בבית הספר.</p>
+                        </article>
+                    </div>
+                    <div class="carousel-item" role="group" aria-roledescription="דף"
+                        aria-label="דף 2 מתוך 4: המסר: מה הכותב רוצה להגיד?">
+                        <article class="evidence-page paper-sheet">
+                            <span class="paper-clip" aria-hidden="true">📎</span>
+                            <header class="evidence-page-header">
+                                <span class="evidence-page-number">ראיה 2 מתוך 4</span>
+                                <h3 class="evidence-page-title">המסר: מה הכותב רוצה להגיד?</h3>
+                            </header>
+                            <p class="evidence-paragraph">בבית הספר 'נופים' יצרו התלמידים כמה פינות פעילות בחצר כדי להפוך את ההפסקות לנעימות יותר. חלק מהתלמידים משחקים כדורסל, אחרים משוחחים בפינת ישיבה מוצלת, ויש תלמידים שמעדיפים לשחק במשחקי קופסה. הפינות השונות <mark class="evidence-mark">מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן</mark> לפני השיעור הבא.</p>
+                            <p class="evidence-clue"><strong>רמז הבלש:</strong> המשפט האחרון אומר מה חשוב לכותב לגבי הנושא.</p>
+                            <p class="evidence-finding"><strong>הממצא:</strong> הפינות מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן.</p>
+                        </article>
+                    </div>
+                    <div class="carousel-item" role="group" aria-roledescription="דף"
+                        aria-label="דף 3 מתוך 4: הפרטים התומכים: אילו דוגמאות יש?">
+                        <article class="evidence-page paper-sheet">
+                            <span class="paper-clip" aria-hidden="true">📎</span>
+                            <header class="evidence-page-header">
+                                <span class="evidence-page-number">ראיה 3 מתוך 4</span>
+                                <h3 class="evidence-page-title">הפרטים התומכים: אילו דוגמאות יש?</h3>
+                            </header>
+                            <p class="evidence-paragraph">בבית הספר 'נופים' יצרו התלמידים כמה פינות פעילות בחצר כדי להפוך את ההפסקות לנעימות יותר. חלק מהתלמידים <mark class="evidence-mark">משחקים כדורסל</mark>, אחרים <mark class="evidence-mark">משוחחים בפינת ישיבה מוצלת</mark>, ויש תלמידים <mark class="evidence-mark">שמעדיפים לשחק במשחקי קופסה</mark>. הפינות השונות מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן לפני השיעור הבא.</p>
+                            <p class="evidence-clue"><strong>רמז הבלש:</strong> שלוש הפעילויות המודגשות הן דוגמאות. הן תומכות במסר אבל אינן המסר.</p>
+                            <p class="evidence-finding"><strong>הממצא:</strong> כדורסל, שיחה בפינת הישיבה המוצלת ומשחקי קופסה.</p>
+                        </article>
+                    </div>
+                    <div class="carousel-item" role="group" aria-roledescription="דף"
+                        aria-label="דף 4 מתוך 4: הרעיון המרכזי: מה מסכם את הפסקה כולה?">
+                        <article class="evidence-page paper-sheet">
+                            <span class="paper-clip" aria-hidden="true">📎</span>
+                            <header class="evidence-page-header">
+                                <span class="evidence-page-number">ראיה 4 מתוך 4</span>
+                                <h3 class="evidence-page-title">הרעיון המרכזי: מה מסכם את הפסקה כולה?</h3>
+                            </header>
+                            <p class="evidence-paragraph">בבית הספר 'נופים' יצרו התלמידים כמה <mark class="evidence-mark">פינות פעילות</mark> בחצר כדי להפוך את <mark class="evidence-mark">ההפסקות</mark> לנעימות יותר. חלק מהתלמידים <mark class="evidence-mark">משחקים כדורסל</mark>, אחרים <mark class="evidence-mark">משוחחים בפינת ישיבה מוצלת</mark>, ויש תלמידים <mark class="evidence-mark">שמעדיפים לשחק במשחקי קופסה</mark>. הפינות השונות <mark class="evidence-mark">מאפשרות לכל תלמיד לבחור פעילות שמתאימה לו ולהתרענן</mark> לפני השיעור הבא.</p>
+                            <p class="evidence-clue"><strong>רמז הבלש:</strong> מחברים את שלושת הממצאים: הנושא, המסר והדוגמאות שתומכות בו.</p>
+                            <p class="evidence-finding"><strong>הממצא:</strong> פינות הפעילות מאפשרות לתלמידים ליהנות מהפסקות מגוונות ולהתרענן לפני המשך הלימודים.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="evidence-nav">
+                    <button type="button" class="btn-comic btn-comic-blue btn-comic-sm" data-bs-target="#evidence-carousel"
+                        data-bs-slide="prev">→ הדף הקודם</button>
+                    <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#evidence-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="מעבר לדף 1 מתוך 4"></button>
+                    <button type="button" data-bs-target="#evidence-carousel" data-bs-slide-to="1" aria-label="מעבר לדף 2 מתוך 4"></button>
+                    <button type="button" data-bs-target="#evidence-carousel" data-bs-slide-to="2" aria-label="מעבר לדף 3 מתוך 4"></button>
+                    <button type="button" data-bs-target="#evidence-carousel" data-bs-slide-to="3" aria-label="מעבר לדף 4 מתוך 4"></button>
+                    </div>
+                    <button type="button" class="btn-comic btn-comic-blue btn-comic-sm" data-bs-target="#evidence-carousel"
+                        data-bs-slide="next">הדף הבא ←</button>
+                </div>
+                <p id="evidence-status" class="visually-hidden" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             Area 6: Stage 5 - practice question (not part of the final grade)
+             =================================================================== -->
+        <section id="mission-04" class="comic-panel" aria-labelledby="mission-04-title">
+            <div class="comic-panel-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="comic-section-badge">תרגיל שטח</span>
+                    <h2 id="mission-04-title" class="h3 fw-bold mb-0">בית הספר "ניצנים": איזו כותרת מתאימה?</h2>
+                </div>
+            </div>
+
+            <div class="case-text-dossier">
+                <h3 class="h6 fw-bold text-yellow mb-2">פסקה לחקירה — בית הספר "ניצנים":</h3>
+                <p class="mb-0">
+                    "בבית הספר 'ניצנים' החליטו התלמידים לפתוח פינת החלפת ספרים ליד הספרייה. כל תלמיד יכול להביא ספר שכבר
+                    קרא ולקחת במקומו ספר אחר. תלמידי מועצת התלמידים סידרו מדפים, הכינו שלטים צבעוניים ודאגו שהספרים יהיו
+                    מסודרים לפי נושאים. כבר בשבוע הראשון הגיעו תלמידים רבים להחליף ספרים ולשתף חברים בהמלצות קריאה.
+                    בזכות היוזמה, תלמידים יכולים להכיר ספרים חדשים בלי לקנות אותם, והקריאה הפכה לנושא שיחה גם בזמן
+                    ההפסקות."
+                </p>
+            </div>
+
+            <!-- Practice quiz form -->
+            <form id="practice-title-form" class="mt-4" onsubmit="return false;">
+                <fieldset class="quiz-group">
+                    <legend class="quiz-question-title">
+                        <span aria-hidden="true">❓</span>
+                        <span>שאלה: איזו כותרת מתאימה לפסקה כולה?</span>
+                    </legend>
+
+                    <label class="comic-option-label" for="opt-title-1">
+                        <input type="radio" id="opt-title-1" name="case-001-title" value="option1">
+                        <span>מועצת התלמידים מכינה שלטים צבעוניים.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="opt-title-2">
+                        <input type="radio" id="opt-title-2" name="case-001-title" value="option2">
+                        <span>פינת החלפת ספרים מעודדת קריאה בבית הספר.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="opt-title-3">
+                        <input type="radio" id="opt-title-3" name="case-001-title" value="option3">
+                        <span>כל מה שצריך לדעת על ספרים וקריאה.</span>
+                    </label>
+                </fieldset>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="btn-comic btn-comic-blue btn-comic-action" id="btn-check-title">
+                        בדיקת כותרת 🔍
+                    </button>
+                    <span id="practice-status-hint" class="text-secondary small">אפשר לבחור כותרת ולבדוק את התשובה</span>
+                </div>
+                <div id="practice-title-feedback" class="mt-3 d-none" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <!-- ===================================================================
+             Area 7: Stage 6 - final assessment and score report
+             =================================================================== -->
+        <section id="mission-05" class="comic-panel" aria-labelledby="mission-05-title">
+            <div class="comic-panel-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="comic-section-badge">החקירה העצמאית</span>
+                    <h2 id="mission-05-title" class="h3 fw-bold mb-0">בית הספר "רקפות": מפענחים לבד ומקבלים ציון</h2>
+                </div>
+            </div>
+
+            <p id="mission-05-transition" class="fw-bold text-turquoise mb-3">
+                הגיע הזמן לחקירה עצמאית — הנה התיק המסכם:
+            </p>
+
+            <div class="case-text-dossier">
+                <h3 class="h6 fw-bold text-yellow mb-2">פסקה לפיענוח — בית הספר "רקפות":</h3>
+                <p class="mb-0">
+                    "בבית הספר 'רקפות' החלו התלמידים להפריד פסולת כדי לשמור על הסביבה. במסדרונות הוצבו קופסאות בצבעים
+                    שונים: קופסה כחולה לנייר, קופסה כתומה לאריזות וקופסה סגולה לבקבוקים. מועצת התלמידים הכינה שלטים
+                    שמסבירים לאיזו קופסה שייכת כל פסולת. בתוך כמה שבועות תלמידים רבים התחילו להקפיד על מיון האשפה גם
+                    בזמן ההפסקות."
+                </p>
+            </div>
+
+            <!-- Final assessment form -->
+            <form id="final-investigation-form" class="mt-4" onsubmit="return false;">
+
+                <!-- Question 1: single choice -->
+                <fieldset class="quiz-group">
+                    <legend class="quiz-question-title">
+                        <span>1.</span>
+                        <span>מהו הרעיון המרכזי בפסקה? (בחירה אחת)</span>
+                    </legend>
+
+                    <label class="comic-option-label" for="q1-opt-1">
+                        <input type="radio" id="q1-opt-1" name="q1-main-idea" value="ans1">
+                        <span>תלמידי בית הספר "רקפות" מובילים יוזמה להפרדת פסולת למען איכות הסביבה.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q1-opt-2">
+                        <input type="radio" id="q1-opt-2" name="q1-main-idea" value="ans2">
+                        <span>במסדרונות הוצבה קופסה כתומה שמיועדת לאריזות בלבד.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q1-opt-3">
+                        <input type="radio" id="q1-opt-3" name="q1-main-idea" value="ans3">
+                        <span>תלמידים אוהבים לבלות במסדרונות בזמן ההפסקות.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q1-opt-4">
+                        <input type="radio" id="q1-opt-4" name="q1-main-idea" value="ans4">
+                        <span>שלטים צבעוניים הם הדרך היחידה ללמוד על איכות הסביבה.</span>
+                    </label>
+                </fieldset>
+
+                <!-- Question 2: multiple choice -->
+                <fieldset class="quiz-group">
+                    <legend class="quiz-question-title">
+                        <span>2.</span>
+                        <span>אילו פרטים תומכים ברעיון המרכזי? (כל התשובות המתאימות)</span>
+                    </legend>
+
+                    <label class="comic-option-label" for="q2-opt-1">
+                        <input type="checkbox" id="q2-opt-1" name="q2-details" value="det1">
+                        <span>הצבת קופסאות ייעודיות בצבעים שונים (כחול, כתום, סגול) למיון כל סוג פסולת.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q2-opt-2">
+                        <input type="checkbox" id="q2-opt-2" name="q2-details" value="det2">
+                        <span>הכנת שלטים על ידי מועצת התלמידים המסבירים לאיזו קופסה שייכת כל פסולת.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q2-opt-3">
+                        <input type="checkbox" id="q2-opt-3" name="q2-details" value="det3">
+                        <span>התלמידים בבית הספר החליפו ספרים ליד הספרייה.</span>
+                    </label>
+
+                    <label class="comic-option-label" for="q2-opt-4">
+                        <input type="checkbox" id="q2-opt-4" name="q2-details" value="det4">
+                        <span>מיון הפסולת מתבצע רק מחוץ לשטח בית הספר ובסופי שבוע.</span>
+                    </label>
+                </fieldset>
+
+                <!-- Question 3: open question (threshold check only, not graded) -->
+                <div class="quiz-group" id="q3-open-group">
+                    <h3 class="quiz-question-title mb-2" id="q3-open-title">
+                        <span>3.</span>
+                        <span>איך הגעת לכותרת?</span>
+                    </h3>
+                    <p id="q3-instructions" class="mb-3 text-light">
+                        מהי הכותרת המתאימה לפסקה שמופיעה כאן? בתשובה יש להציע כותרת ולתאר במילים שלך את הדרך לבחירתה: איך זיהית במה הפסקה עוסקת ומה הרעיון המרכזי שלה? יש להסביר מדוע הכותרת מתאימה לפסקה כולה ולהתייחס לפחות לפרט תומך אחד מתוך הטקסט.
+                    </p>
+                    <div id="q3-conditions" class="q3-conditions-box mb-3" role="note">
+                        <strong>תנאי התשובה:</strong> התשובה צריכה לכלול לפחות 15 מילים ולפחות שני מושגים שונים מהרשימה: פסקה, רעיון מרכזי, פרט תומך, כותרת. אפשר להשתמש גם בצורות רבים ובהטיות של המושגים.
+                    </div>
+
+                    <label for="q3-open-answer" class="form-label fw-bold text-yellow mb-2">
+                        התשובה שלך:
+                    </label>
+                    <textarea id="q3-open-answer" name="q3-open-answer" class="comic-textarea" rows="5"
+                        aria-describedby="q3-instructions q3-conditions"></textarea>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+                        <button type="button" class="btn-comic btn-comic-blue btn-comic-sm" id="btn-check-open-answer">
+                            בדיקת התשובה
+                        </button>
+                        <small id="q3-word-counter" class="text-secondary" aria-live="polite">0 מילים</small>
+                    </div>
+                    <div id="q3-feedback" class="mt-3 d-none" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <button type="button" class="btn-comic btn-comic-action" id="btn-submit-final">
+                        שליחת פענוח התיק 🏁
+                    </button>
+                    <span id="final-submit-hint" class="text-secondary small">לאחר מענה על כל השאלות אפשר לשלוח ולסיים את התיק</span>
+                </div>
+                <div id="final-investigation-feedback" class="mt-3 d-none" role="status" aria-live="polite"></div>
+            </form>
+
+            <!-- Final summary panel (revealed after a successful submission) -->
+                <div id="case-closed" class="case-closed-panel d-none">
+                    <div class="case-closed-stamp">
+                        CASE CLOSED! התיק פוענח!
+                    </div>
+                    <section id="score-report" class="score-report" aria-labelledby="final-grade-title" tabindex="-1">
+                        <h3 id="final-grade-title" class="h4 fw-bold text-yellow mb-2"></h3>
+                        <p id="final-grade-desc" class="text-white fs-5 mb-3"></p>
+
+                        <!-- Overall score meter -->
+                        <div class="score-meter-wrapper">
+                            <div id="score-meter" class="score-meter" role="progressbar" aria-label="הציון הכולל"
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div id="score-meter-fill" class="score-meter-fill"></div>
+                            </div>
+                            <p id="score-total-line" class="score-total-line mb-0"></p>
+                        </div>
+
+                        <!-- Per-question breakdown (built by javascript.js) -->
+                        <h4 class="h5 fw-bold text-turquoise mt-4 mb-3">פירוט הציון לפי שאלה</h4>
+                        <ol id="score-breakdown-list" class="score-list"></ol>
+
+                        <p id="final-save-status" class="mt-3 mb-0 small fw-bold d-none"></p>
+                    </section>
+                    <h3 class="h4 fw-bold mb-3 text-white">ארבעת כלי הבלש בקצרה:</h3>
+                    <div class="row g-3 text-start justify-content-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="case-summary-card">
+                                <div>
+                                    <strong class="text-yellow d-block mb-1">1. מאתרים את הנושא</strong>
+                                    <span class="small text-secondary">מחפשים על מה הפסקה מדברת ומה המושג שחוזר.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="case-summary-card">
+                                <div>
+                                    <strong class="text-yellow d-block mb-1">2. חושפים את המסר</strong>
+                                    <span class="small text-secondary">מבררים מה הדבר העיקרי שהכותב רוצה לומר
+                                        עליו.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="case-summary-card">
+                                <div>
+                                    <strong class="text-yellow d-block mb-1">3. מפרידים רמזים ודוגמאות</strong>
+                                    <span class="small text-secondary">מזהים את הפרטים שמחזקים את המסר אך אינם
+                                        העיקר.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="case-summary-card">
+                                <div>
+                                    <strong class="text-yellow d-block mb-1">4. מנסחים ובודקים</strong>
+                                    <span class="small text-secondary">כותבים משפט שמסכם את הפסקה כולה ובודקים
+                                        התאמה.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+    </main>
+
+    <!-- Footer: credits and secondary navigation -->
+    <footer class="comic-footer">
+        <div class="container text-center">
+            <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                <img src="images/detective-logo.svg" alt="" width="32" height="32">
+                <span class="fw-bold fs-5 text-warning">תיק העיקר (TikHaIkar)</span>
+            </div>
+            <p class="mb-2 text-secondary">
+                פותח עבור מרכז הלמידה "פוקוס" | רכזת תחום השפה: מיכל ברק
+            </p>
+            <p class="small text-muted mb-2">
+                קורס תכנות 3 | ד"ר דן כהן-וקס ואלומה אפל | הפקולטה לטכנולוגיות למידה, HIT
+            </p>
+            <nav aria-label="קישורי תחתית">
+                <ul class="footer-nav-list">
+                    <li><a href="#mission-02" class="footer-link">ציוד הבלש</a></li>
+                    <li><a href="#mission-04" class="footer-link">תרגיל שטח</a></li>
+                    <li><a href="#mission-05" class="footer-link">החקירה המסכמת</a></li>
+                    <li><a href="#hero" class="footer-link">↑ חזרה לראש התיק</a></li>
+                </ul>
+            </nav>
+            <p class="footer-credits small mt-3 mb-0">
+                קרדיטים: Bootstrap 5 (רישיון MIT) | pipwerks SCORM API Wrapper (רישיון MIT) |
+                גופן Rubik מ-Google Fonts (רישיון SIL OFL) |
+                האתר והאיורים שבו פותחו בסיוע כלי בינה מלאכותית (Claude, Anthropic) - פירוט בחוברת ההגשה.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Optional name modal (used when the LMS does not provide a usable name) -->
+    <div class="modal fade" id="name-modal" tabindex="-1" aria-labelledby="name-modal-title"
+        aria-describedby="name-modal-help" aria-modal="true" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content comic-modal-content">
+                <div class="modal-header comic-modal-header">
+                    <h2 class="modal-title h4 fw-bold text-yellow mb-0" id="name-modal-title">איך לקרוא לך?</h2>
+                    <button type="button" class="btn-close btn-close-white ms-0 me-auto" data-bs-dismiss="modal"
+                        aria-label="סגירה"></button>
+                </div>
+                <form id="name-modal-form" novalidate>
+                    <div class="modal-body text-end">
+                        <label for="manual-name-input" class="form-label fw-bold text-turquoise">שם פרטי</label>
+                        <input type="text" id="manual-name-input" class="form-control comic-input"
+                            autocomplete="given-name" maxlength="40">
+                        <p id="name-modal-help" class="form-text text-secondary mt-2 mb-0">
+                            אפשר להזין שם פרטי לפנייה אישית במהלך הפעילות, או להמשיך בלי להזין שם.
+                        </p>
+                    </div>
+                    <div class="modal-footer comic-modal-footer d-flex flex-wrap gap-2 justify-content-start">
+                        <button type="submit" class="btn-comic btn-comic-sm" id="btn-save-name">שמירת השם</button>
+                        <button type="button" class="btn-comic btn-comic-blue btn-comic-sm"
+                            id="btn-continue-no-name">המשך ללא שם</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 bundle JS (course template) -->
+    <script src="jScripts/bootstrap.bundle.min.js"></script>
+
+    <!-- SCORM API wrapper (pipwerks, MIT license) -->
+    <script src="jScripts/SCORM_API_wrapper.js"></script>
+
+    <!-- Project logic -->
+    <script src="jScripts/javascript.js"></script>
+</body>
+
+</html>

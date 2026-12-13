@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="tikHaIkarSCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- General package information -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- Course structure: a single SCO -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>תיק העיקר - כל פסקה מסתירה מסר</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>פענוח הרעיון המרכזי</title>
+        <!-- Passing score, matches PASSING_SCORE in javascript.js -->
+        <adlcp:masteryscore>60</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- Resources -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <file href="index.html"/>
+      <file href="jScripts/SCORM_API_wrapper.js"/>
+      <file href="jScripts/javascript.js"/>
+      <file href="jScripts/bootstrap.bundle.min.js"/>
+      <file href="styles/bootstrap.rtl.min.css"/>
+      <file href="styles/myStyles.css"/>
+      <file href="images/detective-logo.svg"/>
+    </resource>
+  </resources>
+
+</manifest>
